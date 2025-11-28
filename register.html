@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+<h1>Registration Form</h1>
+
+<form id="regForm" action="display.php" method="POST">
+
+    <label>Name:</label>
+    <input type="text" name="name" id="name" required>
+
+    <label>Email:</label>
+    <input type="email" name="email" id="email" required>
+
+    <label>Phone:</label>
+    <input type="text" name="phone" id="phone" required>
+
+    <label>Date of Birth:</label>
+    <input type="date" name="dob" required>
+
+    <label>Course Applying For:</label>
+    <select name="course">
+        <option value="B.Tech">B.Tech</option>
+        <option value="BCA">BCA</option>
+        <option value="MCA">MCA</option>
+    </select>
+
+    <label>Address:</label>
+    <textarea name="address"></textarea>
+
+    <button type="submit">Submit</button>
+
+</form>
+
+<script>
+// Basic jQuery validation
+$("#regForm").submit(function() {
+    if ($("#phone").val().length != 10) {
+        alert("Phone number must be exactly 10 digits.");
+        return false;
+    }
+});
+</script>
+
+</body>
+</html>
